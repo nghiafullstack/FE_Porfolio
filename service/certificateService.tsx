@@ -1,12 +1,12 @@
-import axios from "../lib/axios";
+import fetchData from "../lib/fetchData";
 import {CertificateRequest,CertificateResponse} from "../type/certificate";
 
 const certificateService = {
     getAll: (): Promise<CertificateResponse[]> => {
-        return axios.get('/certificates');
+        return fetchData.get('/certificates');
     },
     create: (data: CertificateRequest): Promise<CertificateResponse> => {
-        return axios.post('/certificates', data);
+        return fetchData.post('/certificates', data);
     }
 };
 

@@ -1,158 +1,178 @@
 'use client';
 
-import { useState, useEffect } from "react";
-import { useRouter, usePathname } from "next/navigation";
-import Link from "next/link";
-import { Menu, X, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { ArrowRight, Github, Linkedin, Mail, Menu, X } from 'lucide-react';
+import ThemeToggle from '@/components/ThemeToggle';
+import { SITE } from '@/lib/config';
+import { cn } from '@/lib/utils';
+
+const navItems = [
+  { name: 'Trang chủ', path: '/' },
+  { name: 'Dự án', path: '/projects' },
+  { name: 'Chứng chỉ', path: '/certificates' },
+  { name: 'Liên hệ', path: '/contact' },
+];
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
-  const [isOpen, setIsOpen] = useState(false);
-  const router = useRouter();
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  useEffect(() => {
-    // Ngăn scroll khi menu đang mở
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-  }, [isOpen]);
 
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
 
-  const handleNavClick = (item: { id: string; path: string }) => {
-    setIsOpen(false);
-    if (pathname === item.path) {
-      const element = document.getElementById(item.id);
-      if (element) {
-        window.scrollTo({ top: element.offsetTop - 80, behavior: "smooth" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    } else {
-      router.push(item.path);
-    }
-  };
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen]);
 
-  const menuItems = [
-    { name: "Giới thiệu", id: "about", path: "/" },
-    { name: "Kỹ năng", id: "skills", path: "/" },
-    { name: "Chứng chỉ", id: "certificates", path: "/certificates" },
-    { name: "Dự án", id: "projects", path: "/projects" },
-  ];
+  const isActive = (path: string) => (path === '/' ? pathname === '/' : pathname.startsWith(path));
 
   return (
     <>
-      <nav
-        className={`fixed top-0 w-full z-[70] transition-all duration-500 ${
-          scrolled || isOpen
-            ? "py-3 bg-white/80 backdrop-blur-xl border-b border-slate-100"
-            : "py-6 bg-transparent"
-        }`}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-8 flex justify-between items-center">
-          {/* LOGO */}
-          <div
-            className="flex items-center gap-2.5 cursor-pointer group z-[80]"
-            onClick={() => { router.push("/"); setIsOpen(false); }}
-          >
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center overflow-hidden transition-transform group-hover:rotate-12 bg-slate-900 shadow-lg">
-              <img src="/icon.ico" alt="Logo" className="w-full h-full object-cover" />
-            </div>
-            <span className="text-sm md:text-base font-[1000] tracking-tighter uppercase italic text-slate-900">
-              NGHIA NGUYEN <span className="text-indigo-600 not-italic font-black"> - PORTFOLIO</span>
+        Bỏ qua phần điều hướng
+      </a>
+
+      <header
+        className={cn(
+          'fixed inset-x-0 top-0 z-50 transition-all duration-300',
+          scrolled || isOpen
+            ? 'border-b border-border bg-background/80 backdrop-blur-xl'
+            : 'border-b border-transparent',
+        )}
+      >
+        <div className="container-page flex h-16 items-center justify-between gap-4 px-5 sm:px-8">
+          <Link href="/" className="flex items-center gap-2.5" aria-label="Về trang chủ">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground text-sm font-bold text-background">
+              N
             </span>
-          </div>
+            <span className="flex flex-col leading-none">
+              <span className="text-sm font-semibold tracking-tight">{SITE.shortName}</span>
+              <span className="mt-1 text-[11px] text-muted-foreground">{SITE.role}</span>
+            </span>
+          </Link>
 
-          <div className="flex items-center gap-3">
-            {/* DESKTOP NAV */}
-            <div className="hidden lg:flex items-center gap-1 bg-slate-50/50 p-1 rounded-2xl border border-slate-100/50">
-              {menuItems.map((item) => {
-                const isActive = (pathname === "/" && item.path === "/") ? activeSection === item.id : pathname === item.path;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => handleNavClick(item)}
-                    className={`px-5 py-2 text-[9px] font-black uppercase tracking-[0.2em] rounded-xl transition-all duration-300 ${
-                      isActive ? "bg-white text-indigo-600 shadow-sm" : "text-slate-500 hover:text-slate-900"
-                    }`}
-                  >
-                    {item.name}
-                  </button>
-                );
-              })}
-            </div>
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Điều hướng chính">
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                href={item.path}
+                aria-current={isActive(item.path) ? 'page' : undefined}
+                className={cn(
+                  'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+                  isActive(item.path)
+                    ? 'bg-muted text-foreground'
+                    : 'text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
 
-            {/* HAMBURGER BUTTON */}
-            <button 
-              onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-slate-900 text-white transition-all shadow-lg z-[80]"
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Link
+              href="/contact"
+              className="hidden h-9 items-center gap-1.5 rounded-full bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-90 md:inline-flex"
             >
-              {isOpen ? <X size={18} /> : <Menu size={18} />}
+              Làm việc cùng nhau
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen((value) => !value)}
+              aria-label={isOpen ? 'Đóng menu' : 'Mở menu'}
+              aria-expanded={isOpen}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground md:hidden"
+            >
+              {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* MOBILE MENU OVERLAY - TRƯỢT TỪ PHẢI SANG */}
-      <div className={`fixed inset-0 z-[65] transition-all duration-500 ${
-        isOpen ? "visible" : "invisible"
-      }`}>
-        {/* Backdrop mờ */}
-        <div 
-          className={`absolute inset-0 bg-slate-900/20 backdrop-blur-sm transition-opacity duration-500 ${
-            isOpen ? "opacity-100" : "opacity-0"
-          }`}
+      {/* Menu di động */}
+      <div
+        className={cn(
+          // overflow-hidden để panel trượt sang phải không tạo thanh cuộn ngang
+          'fixed inset-0 z-40 overflow-hidden md:hidden',
+          isOpen ? 'visible' : 'pointer-events-none invisible',
+        )}
+      >
+        <div
           onClick={() => setIsOpen(false)}
+          className={cn(
+            'absolute inset-0 bg-foreground/20 backdrop-blur-sm transition-opacity duration-300',
+            isOpen ? 'opacity-100' : 'opacity-0',
+          )}
         />
-
-        {/* Nội dung Menu */}
-        <div className={`absolute right-0 top-0 h-full w-[80%] max-w-sm bg-white shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.32,0,0.07,1)] ${
-          isOpen ? "translate-x-0" : "translate-x-full"
-        }`}>
-          <div className="h-full flex flex-col p-8 pt-32">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.4em] mb-10">Menu điều hướng</p>
-            
-            <div className="flex flex-col gap-4">
-              {menuItems.map((item, index) => (
-                <button
-                  key={item.id}
-                  onClick={() => handleNavClick(item)}
-                  className="group flex items-center justify-between py-4 border-b border-slate-50 text-left"
-                >
-                  <span className="text-2xl font-black italic uppercase tracking-tighter text-slate-900 group-hover:text-indigo-600 transition-colors">
-                    {item.name}
-                  </span>
-                  <ArrowRight size={20} className="text-indigo-600 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                </button>
-              ))}
-            </div>
-
-            {/* Social Link chân Menu cho đầy đặn */}
-            <div className="mt-auto space-y-8">
-              <Link 
-                href="/contact" 
-                className="flex items-center justify-center w-full py-4 bg-slate-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-indigo-600 transition-colors"
+        <div
+          className={cn(
+            'absolute right-0 top-0 flex h-full w-[85%] max-w-sm flex-col border-l border-border bg-background px-6 pb-8 pt-24 transition-transform duration-300 ease-out',
+            isOpen ? 'translate-x-0' : 'translate-x-full',
+          )}
+        >
+          <nav className="flex flex-col" aria-label="Điều hướng di động">
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                href={item.path}
+                className={cn(
+                  'flex items-center justify-between border-b border-border py-4 text-lg font-medium transition-colors',
+                  isActive(item.path) ? 'text-primary' : 'text-foreground',
+                )}
               >
-                Liên hệ ngay
+                {item.name}
+                <ArrowRight className="h-4 w-4 text-muted-foreground" />
               </Link>
-              
-              <div className="flex justify-center gap-6 text-slate-400">
-                <Github size={18} />
-                <Linkedin size={18} />
-                <Mail size={18} />
-              </div>
+            ))}
+          </nav>
+
+          <div className="mt-auto space-y-6 pt-10">
+            <Link
+              href="/contact"
+              className="flex h-12 w-full items-center justify-center rounded-xl bg-foreground text-sm font-medium text-background"
+            >
+              Bắt đầu dự án
+            </Link>
+            <div className="flex justify-center gap-5 text-muted-foreground">
+              <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <Github className="h-5 w-5" />
+              </a>
+              <a
+                href={SITE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="h-5 w-5" />
+              </a>
+              <a href={`mailto:${SITE.email}`} aria-label="Email">
+                <Mail className="h-5 w-5" />
+              </a>
             </div>
           </div>
         </div>

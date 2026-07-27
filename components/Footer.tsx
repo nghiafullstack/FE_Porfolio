@@ -1,79 +1,103 @@
-'use client';
+import Link from 'next/link';
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import { SITE } from '@/lib/config';
 
-import { Button } from '@/components/ui/button';
-import { ArrowUpRight, Send } from 'lucide-react';
+const navGroups = [
+  {
+    title: 'Khám phá',
+    links: [
+      { label: 'Trang chủ', href: '/' },
+      { label: 'Dự án', href: '/projects' },
+      { label: 'Chứng chỉ', href: '/certificates' },
+      { label: 'Liên hệ', href: '/contact' },
+    ],
+  },
+  {
+    title: 'Pháp lý',
+    links: [
+      { label: 'Chính sách bảo mật', href: '/privacy' },
+      { label: 'Điều khoản sử dụng', href: '/terms' },
+    ],
+  },
+];
+
+const socials = [
+  { label: 'GitHub', href: SITE.github, icon: Github },
+  { label: 'LinkedIn', href: SITE.linkedin, icon: Linkedin },
+  { label: 'Email', href: `mailto:${SITE.email}`, icon: Mail },
+];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer id="contact" className="bg-[#0a0f1c] text-white pt-16 pb-8 px-6 rounded-t-[2.5rem] md:rounded-t-[4rem] relative overflow-hidden">
-      {/* Đường kẻ gradient mờ ảo */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/20 to-transparent" />
-      
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
-          {/* Cột Trái: Tiêu đề đã được "giải nén" */}
-          <div>
-            <h2 className="text-3xl md:text-5xl font-[1000] italic uppercase tracking-tight leading-[1.2] mb-6">
-              SẴN SÀNG CHO <br/> 
-              <span className="text-indigo-500 not-italic">THỬ THÁCH</span> MỚI.
-            </h2>
-            <p className="text-slate-400 font-medium text-xs md:text-sm max-w-sm italic border-l border-indigo-500/40 pl-4 opacity-80 leading-relaxed">
-              Biến những bài toán kỹ thuật phức tạp thành sản phẩm thực tế vượt mong đợi.
+    <footer className="border-t border-border bg-surface">
+      <div className="container-page px-5 py-16 sm:px-8">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="space-y-5">
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground text-sm font-bold text-background">
+                N
+              </span>
+              <span className="text-sm font-semibold tracking-tight">{SITE.name}</span>
+            </Link>
+            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Fullstack Developer tại Hà Nội. Tôi xây dựng sản phẩm web chỉn chu từ kiến trúc backend
+              đến từng chi tiết giao diện.
             </p>
+            <div className="flex items-center gap-2">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <social.icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
           </div>
 
-          {/* Cột Phải: Nút bấm */}
-          <div className="flex lg:justify-end">
-            <Button 
-              onClick={() => window.location.href = 'mailto:ntn8530@gmail.com'}
-              className="h-12 md:h-14 px-8 bg-white text-slate-950 hover:bg-indigo-600 hover:text-white rounded-xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl group transition-all duration-500"
-            >
-              Bắt đầu câu chuyện
-              <Send className="ml-2 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" size={14} />
-            </Button>
-          </div>
+          {navGroups.map((group) => (
+            <div key={group.title} className="space-y-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                {group.title}
+              </p>
+              <ul className="space-y-3">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        {/* Thông tin chi tiết: Tăng spacing cho dễ đọc */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 pb-10 border-t border-white/5 pt-10">
-            <div className="col-span-2 md:col-span-1">
-               <div className="flex items-center gap-2 mb-4">
-                  <div className="w-6 h-6 bg-indigo-600 rounded flex items-center justify-center text-white font-black italic text-[10px]">N</div>
-                  <span className="text-[11px] font-black italic tracking-normal opacity-80 uppercase">Nghĩa Nguyễn</span>
-               </div>
-            </div>
-
-            <div>
-                <p className="text-[8px] font-black text-slate-500 uppercase tracking-[0.3em] mb-5">Kết nối</p>
-                <div className="flex flex-col gap-3 font-bold text-[10px] uppercase tracking-[0.1em]">
-                    <a href="https://www.linkedin.com/in/tr%E1%BB%8Dng-ngh%C4%A9a-nguy%E1%BB%85n-2b0375398/" className="hover:text-indigo-400 flex items-center gap-2 transition-colors">LinkedIn <ArrowUpRight size={10} className="opacity-40"/></a>
-                    <a href="https://github.com/Nghia251506" className="hover:text-indigo-400 flex items-center gap-2 transition-colors">Github <ArrowUpRight size={10} className="opacity-40"/></a>
-                </div>
-            </div>
-
-            <div>
-                <p className="text-[8px] font-black text-slate-500 uppercase tracking-[0.3em] mb-5">Liên hệ trực tiếp</p>
-                <a href="mailto:ntn8530@gmail.com" className="font-bold text-[10px] hover:text-indigo-400 transition-colors tracking-widest">ntn8530@gmail.com</a>
-                <p className="mt-2 text-slate-500 text-[9px] font-medium italic opacity-60">Hà Nội, Việt Nam</p>
-            </div>
-
-            <div>
-                <p className="text-[8px] font-black text-slate-500 uppercase tracking-[0.3em] mb-5">Triết lý làm nghề</p>
-                <p className="text-[9px] text-slate-500 font-bold leading-relaxed uppercase tracking-normal">
-                  Tối ưu là một hành trình, <br/> không phải đích đến.
-                </p>
-            </div>
-        </div>
-        
-        {/* Copyright: Mảnh dẻ và thanh lịch */}
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-slate-600 text-[8px] font-black uppercase tracking-[0.4em]">
-            © {currentYear} NghiaFullstack. Thiết kế với sự kỷ luật.
+        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-muted-foreground">
+            © {currentYear} {SITE.name}. Mọi quyền được bảo lưu.
           </p>
-          <div className="text-slate-700 text-[8px] font-black uppercase tracking-[0.2em] hidden md:block">
-            Sức mạnh từ Next.js & Tailwind
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5" />
+              {SITE.location}
+            </span>
+            <a
+              href={`mailto:${SITE.email}`}
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              {SITE.email}
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
           </div>
         </div>
       </div>

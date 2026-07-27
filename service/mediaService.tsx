@@ -1,4 +1,4 @@
-import axiosInstance from '../lib/axios';
+import fetchData from '../lib/fetchData';
 
 const mediaService = {
   uploadFile: async (file: File, folder: string): Promise<{ url: string; secure_url: string }> => {
@@ -6,12 +6,8 @@ const mediaService = {
     formData.append('file', file);
     formData.append('folder', folder);
 
-    // Lưu ý: axiosInstance của ông đã trả về response.data rồi
-    return axiosInstance.post('/media/upload', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    });
+    // Không set Content-Type: fetch tự sinh boundary cho multipart/form-data
+    return fetchData.post('/media/upload', formData, { timeout: 60_000 });
   },
 };
 

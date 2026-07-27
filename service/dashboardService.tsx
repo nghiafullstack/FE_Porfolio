@@ -1,9 +1,9 @@
-import axios from "../lib/axios"
+import fetchData from "../lib/fetchData"
 import {DashboardSummaryResponse} from "../type/dashboard"
 
 const dashboardService = {
     getAll: (): Promise<DashboardSummaryResponse> => {
-        return axios.get('/dashboard/summary')
+        return fetchData.get('/dashboard/summary')
     }
 };
 

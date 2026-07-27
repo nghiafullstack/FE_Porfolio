@@ -1,20 +1,20 @@
-import axiosClient from '../lib/axios';
+import fetchData from '../lib/fetchData';
 import { TechStackRequest, TechStackResponse } from '../type/techstack';
 
 const techStackService = {
   // Lấy toàn bộ danh sách công nghệ
   getAll: (): Promise<TechStackResponse[]> => {
-    return axiosClient.get('/tech-stacks');
+    return fetchData.get('/tech-stacks');
   },
 
   // Tạo mới một công nghệ
   create: (data: TechStackRequest): Promise<TechStackResponse> => {
-    return axiosClient.post('/tech-stacks', data);
+    return fetchData.post('/tech-stacks', data);
   },
 
   // Xóa công nghệ theo ID
   delete: (id: number): Promise<void> => {
-    return axiosClient.delete(`/tech-stacks/${id}`);
+    return fetchData.delete(`/tech-stacks/${id}`);
   }
 };
 
