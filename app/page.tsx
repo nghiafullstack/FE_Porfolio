@@ -26,9 +26,16 @@ import { SITE } from '@/lib/config';
 
 const timeline = [
   {
+    period: '05/2026 — nay',
+    role: 'Tech Lead, Rencity',
+    detail: 'Dẫn dắt kỹ thuật sản phẩm, từ kiến trúc hệ thống đến khi chạy thật.',
+    active: true,
+  },
+  {
     period: '2024 — nay',
     role: 'Freelance Fullstack Developer',
-    detail: 'Xây dựng website và hệ thống quản trị cho khách hàng vừa và nhỏ.',
+    detail:
+      'Xây dựng website và hệ thống quản trị cho khách hàng vừa và nhỏ. Nhận dự án chọn lọc bên cạnh công việc chính.',
     active: true,
   },
   {
@@ -89,7 +96,7 @@ export default function HomePage() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
               </span>
-              Đang nhận dự án mới
+              Nhận dự án chọn lọc
             </span>
 
             <h1 className="mt-6 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
@@ -102,7 +109,7 @@ export default function HomePage() {
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
               {seo?.description?.trim() ||
-                'Tôi là Nguyễn Trọng Nghĩa — Fullstack Developer. Tôi nhận trọn gói từ thiết kế API, cơ sở dữ liệu đến giao diện người dùng, với ưu tiên cao nhất là hiệu năng và trải nghiệm.'}
+                'Tôi là Nguyễn Trọng Nghĩa — Tech Lead tại Rencity. Bên cạnh công việc chính, tôi nhận một số dự án trọn gói từ API, cơ sở dữ liệu đến giao diện, ưu tiên hiệu năng và trải nghiệm.'}
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -176,7 +183,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Giới thiệu"
               title="Một developer làm sản phẩm, không chỉ viết code"
-              description="Tôi bắt đầu từ công việc kỹ thuật hạ tầng rồi chuyển hẳn sang phát triển phần mềm. Nền tảng đó giúp tôi nhìn hệ thống theo hướng vận hành: dễ triển khai, dễ theo dõi và dễ mở rộng."
+              description="Hiện tôi là Tech Lead tại Rencity. Trước đó tôi làm kỹ thuật hạ tầng rồi chuyển sang phát triển phần mềm — nền tảng đó giúp tôi nhìn hệ thống theo hướng vận hành: dễ triển khai, dễ theo dõi và dễ mở rộng."
             />
           </Reveal>
 
@@ -184,7 +191,7 @@ export default function HomePage() {
             <Reveal className="space-y-8">
               <dl className="grid gap-4 sm:grid-cols-2">
                 {[
-                  { icon: Building2, label: 'Vị trí hiện tại', value: 'Freelance Fullstack' },
+                  { icon: Building2, label: 'Vị trí hiện tại', value: 'Tech Lead, Rencity' },
                   { icon: MapPin, label: 'Khu vực', value: SITE.location },
                   { icon: Mail, label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
                   { icon: Github, label: 'GitHub', value: SITE.githubHandle, href: SITE.github },
@@ -326,8 +333,8 @@ export default function HomePage() {
                 Bạn có ý tưởng, tôi lo phần kỹ thuật
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-                Gửi cho tôi vài dòng về dự án của bạn. Tôi sẽ phản hồi kèm hướng triển khai và ước
-                lượng thời gian trong vòng 24 giờ.
+                Gửi cho tôi vài dòng về dự án. Tôi nhận một số dự án bên cạnh công việc chính, và sẽ
+                phản hồi kèm hướng triển khai cùng ước lượng thời gian.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Link
