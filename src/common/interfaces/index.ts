@@ -28,16 +28,25 @@ export interface ProjectRequest {
   thumbnail: string;
   githubUrl: string;
   demoUrl: string;
+  hasMobileApp: boolean;
+  appStoreUrl: string;
+  googlePlayUrl: string;
   published: boolean;
   sortOrder: number;
   techStackIds: number[];
   mediaList: ProjectMedia[];
 }
 
-export interface Project extends Omit<ProjectRequest, 'techStackIds' | 'githubUrl' | 'demoUrl'> {
+export interface Project
+  extends Omit<
+    ProjectRequest,
+    'techStackIds' | 'githubUrl' | 'demoUrl' | 'appStoreUrl' | 'googlePlayUrl'
+  > {
   id: number;
   githubUrl: string | null;
   demoUrl: string | null;
+  appStoreUrl: string | null;
+  googlePlayUrl: string | null;
   createdAt: string | null;
   updatedAt: string | null;
   techStacks: TechStack[];

@@ -44,6 +44,17 @@ export default function ProjectDetail({ slug }: { slug: string }) {
     names: project.techStacks.filter((t) => t.category === category.value).map((t) => t.name),
   })).filter((group) => group.names.length > 0);
 
+  // Link đầu tiên có được làm nút chính
+  const links = [
+    { label: 'Mở trang thật', href: project.demoUrl },
+    { label: 'Tải trên App Store', href: project.appStoreUrl },
+    { label: 'Tải trên Google Play', href: project.googlePlayUrl },
+    { label: 'Xem mã nguồn', href: project.githubUrl },
+  ].filter((link): link is { label: string; href: string } => Boolean(link.href));
+  const platforms = [project.appStoreUrl && 'iOS', project.googlePlayUrl && 'Android'].filter(
+    Boolean
+  );
+
   return (
     <article>
       <header className="container pb-12 pt-32 sm:pt-40">
@@ -54,22 +65,15 @@ export default function ProjectDetail({ slug }: { slug: string }) {
         <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted">
           {project.shortDescription}
         </p>
-        {project.demoUrl || project.githubUrl ? (
+        {links.length > 0 ? (
           <div className="mt-8 flex flex-wrap gap-3">
-            {project.demoUrl ? (
-              <Button asChild>
-                <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                  Mở trang thật <ArrowUpRight />
+            {links.map((link, i) => (
+              <Button key={link.label} asChild variant={i === 0 ? 'primary' : 'outline'}>
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label} <ArrowUpRight />
                 </a>
               </Button>
-            ) : null}
-            {project.githubUrl ? (
-              <Button asChild variant="outline">
-                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                  Xem mã nguồn <ArrowUpRight />
-                </a>
-              </Button>
-            ) : null}
+            ))}
           </div>
         ) : null}
       </header>
@@ -102,6 +106,12 @@ export default function ProjectDetail({ slug }: { slug: string }) {
               <div className="border-t pt-3">
                 <dt className="text-sm text-muted">Đăng</dt>
                 <dd className="mt-1 font-medium">{formatMonth(project.createdAt)}</dd>
+              </div>
+            ) : null}
+            {project.hasMobileApp ? (
+              <div className="border-t pt-3">
+                <dt className="text-sm text-muted">App mobile</dt>
+                <dd className="mt-1 font-medium">{platforms.join(', ') || 'Có'}</dd>
               </div>
             ) : null}
             {techGroups.map((group) => (

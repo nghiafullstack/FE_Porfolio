@@ -19,6 +19,7 @@ const schema = z
     credentialUrl: z
       .string()
       .trim()
+      .max(255, 'Đường dẫn quá dài.')
       .regex(/^$|^https?:\/\/\S+$/, 'Đường dẫn phải bắt đầu bằng http:// hoặc https://'),
     imageUrl: z.string(),
   })

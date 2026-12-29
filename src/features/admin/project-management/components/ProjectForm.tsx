@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 import { PATH } from '@/common/constants';
 import { slugify } from '@/common/helpers/format';
@@ -38,12 +38,20 @@ export default function ProjectForm({ project }: { project?: Project }) {
     defaultValues: toFormValues(project),
   });
 
+  const hasMobileApp = useWatch({ control, name: 'hasMobileApp' });
+
   const onSubmit = (values: ProjectFormValues) => {
     if (projects.some((item) => item.slug === values.slug && item.id !== project?.id)) {
       setError('slug', { message: 'Đã có dự án dùng đường dẫn này.' }, { shouldFocus: true });
       return;
     }
-    save.mutate(values, {
+    const { hasMobileApp: hasApp, appStoreUrl, googlePlayUrl } = values;
+    const body = {
+      ...values,
+      appStoreUrl: hasApp ? appStoreUrl : '',
+      googlePlayUrl: hasApp ? googlePlayUrl : '',
+    };
+    save.mutate(body, {
       onSuccess: () => {
         toast.success(isEdit ? 'Đã lưu dự án' : 'Đã thêm dự án', {
           description: 'Trang khách cập nhật sau khoảng 1 phút.',
@@ -124,6 +132,54 @@ export default function ProjectForm({ project }: { project?: Project }) {
               />
             </Field>
           </div>
+          <fieldset className="rounded-md border bg-surface p-4">
+            <legend className="sr-only">App mobile</legend>
+            <label className="flex items-start gap-3">
+              <input
+                type="checkbox"
+                className="mt-0.5 h-5 w-5 accent-[hsl(var(--primary))]"
+                {...register('hasMobileApp')}
+              />
+              <span>
+                <span className="block text-sm font-medium">Dự án này có app mobile</span>
+                <span className="mt-0.5 block text-sm text-muted">
+                  Chọn để thêm link App Store và Google Play.
+                </span>
+              </span>
+            </label>
+            {hasMobileApp ? (
+              <div className="mt-5 grid gap-6 sm:grid-cols-2">
+                <Field
+                  id="appStoreUrl"
+                  label="Link App Store"
+                  error={errors.appStoreUrl?.message}
+                  hint="Để trống nếu chưa có bản iOS."
+                >
+                  <Input
+                    id="appStoreUrl"
+                    type="url"
+                    placeholder="https://apps.apple.com/"
+                    aria-invalid={Boolean(errors.appStoreUrl)}
+                    {...register('appStoreUrl')}
+                  />
+                </Field>
+                <Field
+                  id="googlePlayUrl"
+                  label="Link Google Play"
+                  error={errors.googlePlayUrl?.message}
+                  hint="Để trống nếu chưa có bản Android."
+                >
+                  <Input
+                    id="googlePlayUrl"
+                    type="url"
+                    placeholder="https://play.google.com/"
+                    aria-invalid={Boolean(errors.googlePlayUrl)}
+                    {...register('googlePlayUrl')}
+                  />
+                </Field>
+              </div>
+            ) : null}
+          </fieldset>
           <Controller
             control={control}
             name="mediaList"

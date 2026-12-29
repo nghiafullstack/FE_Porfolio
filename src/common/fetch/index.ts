@@ -32,6 +32,10 @@ const STATUS_MESSAGES: Record<number, string> = {
   429: 'Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút.',
 };
 
+/** Ô bỏ trống gửi là null, đúng nghĩa "không có giá trị" ở backend, thay vì chuỗi rỗng. */
+const toJson = (body: unknown) =>
+  JSON.stringify(body, (_key, value: unknown) => (value === '' ? null : value));
+
 async function readBody(response: Response): Promise<unknown> {
   const raw = await response.text();
   if (!raw) return null;
@@ -72,7 +76,7 @@ export async function request<T>(url: string, options: RequestOptions = {}): Pro
       // Chỉ xác thực bằng header, không để trình duyệt tự gửi cookie
       credentials: 'omit',
       signal: AbortSignal.timeout(isServer ? 8_000 : timeout),
-      body: isFormData ? body : body === undefined ? undefined : JSON.stringify(body),
+      body: isFormData ? body : body === undefined ? undefined : toJson(body),
       ...(isServer && !fresh
         ? { next: { revalidate: SERVER_REVALIDATE } }
         : { cache: 'no-store' as const }),

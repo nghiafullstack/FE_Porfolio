@@ -19,7 +19,7 @@ const SUBJECTS = [
 
 const schema = z.object({
   fullName: z.string().trim().min(2, 'Bạn cho tôi biết tên nhé.').max(100, 'Tên quá dài.'),
-  email: z.string().trim().email('Email chưa đúng định dạng.'),
+  email: z.string().trim().email('Email chưa đúng định dạng.').max(255, 'Email quá dài.'),
   phone: z
     .string()
     .trim()
