@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 98%;
+    --surface: 0 0% 100%;
+    --foreground: 228 22% 10%;
+    --muted: 222 10% 39%;
+    --border: 214 20% 87%;
+    --primary: 342 66% 43%;
+    --primary-foreground: 0 0% 100%;
+    --destructive: 4 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 158 70% 28%;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 230 21% 6%;
+    --surface: 228 17% 10%;
+    --foreground: 210 30% 95%;
+    --muted: 218 12% 66%;
+    --border: 226 13% 19%;
+    --primary: 344 84% 72%;
+    --primary-foreground: 342 60% 10%;
+    --destructive: 4 80% 68%;
+    --destructive-foreground: 4 60% 10%;
+    --success: 156 50% 58%;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold tracking-tight;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  .page-title {
+    @apply text-4xl leading-[1.12] sm:text-5xl lg:text-6xl;
+  }
+
+  .section-title {
+    @apply text-3xl leading-tight sm:text-4xl;
+  }
+
+  .text-link {
+    @apply font-medium text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary;
+  }
+
+  .prose-content {
+    @apply prose max-w-none dark:prose-invert
+      prose-headings:font-display prose-headings:text-foreground
+      prose-p:leading-[1.8] prose-p:text-foreground/85 prose-li:text-foreground/85
+      prose-a:text-primary prose-strong:text-foreground
+      prose-code:before:content-none prose-code:after:content-none
+      prose-pre:bg-night prose-img:rounded-lg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
