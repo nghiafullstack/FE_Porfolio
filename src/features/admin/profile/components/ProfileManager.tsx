@@ -29,7 +29,7 @@ export default function ProfileManager() {
     <>
       <AdminHeading
         title="Ảnh chân dung"
-        description="Hiện ở phần mở đầu trang chủ. Khi không có ảnh, trang chủ hiện hình minh hoạ thay thế."
+        description="Hiện ở mục Về tôi trên trang chủ. Khi không có ảnh, mục này chỉ hiện thông tin cá nhân."
       />
       {isPending ? (
         <Skeleton className="aspect-[4/5] max-w-xs" />

@@ -9,6 +9,7 @@ import type { TechStack } from '@/common/interfaces';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select } from '@/components/ui/field';
 import ImageUpload from '@/features/admin/shared/ImageUpload';
+import { useIsUploading } from '@/features/share/media/use-upload-media';
 import { TECH_CATEGORIES } from '@/features/share/tech-stack/tech-stack.queries';
 import { useSaveTechStack } from '@/features/share/tech-stack/use-tech-stack-mutations';
 
@@ -29,6 +30,7 @@ interface TechStackFormProps {
 
 export default function TechStackForm({ item, onDone }: TechStackFormProps) {
   const save = useSaveTechStack(item?.id);
+  const uploading = useIsUploading();
   const {
     control,
     register,
@@ -102,8 +104,14 @@ export default function TechStackForm({ item, onDone }: TechStackFormProps) {
         )}
       />
       <div className="flex gap-3">
-        <Button type="submit" className="flex-1" disabled={save.isPending}>
-          {save.isPending ? 'Đang lưu' : item ? 'Lưu thay đổi' : 'Thêm công nghệ'}
+        <Button type="submit" className="flex-1" disabled={save.isPending || uploading}>
+          {uploading
+            ? 'Đang tải ảnh'
+            : save.isPending
+              ? 'Đang lưu'
+              : item
+                ? 'Lưu thay đổi'
+                : 'Thêm công nghệ'}
         </Button>
         {item ? (
           <Button type="button" variant="outline" disabled={save.isPending} onClick={onDone}>

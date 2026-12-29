@@ -9,6 +9,7 @@ import type { SeoMetadata } from '@/common/interfaces';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Textarea } from '@/components/ui/field';
 import ImageUpload from '@/features/admin/shared/ImageUpload';
+import { useIsUploading } from '@/features/share/media/use-upload-media';
 import { useSaveSeo } from '@/features/share/seo/use-save-seo';
 
 // Cột trong cơ sở dữ liệu là VARCHAR(255)
@@ -33,6 +34,7 @@ interface SeoFormProps {
 
 export default function SeoForm({ url, seo, showH1 }: SeoFormProps) {
   const save = useSaveSeo();
+  const uploading = useIsUploading();
   const {
     control,
     register,
@@ -130,8 +132,8 @@ export default function SeoForm({ url, seo, showH1 }: SeoFormProps) {
           {...register('canonicalUrl')}
         />
       </Field>
-      <Button type="submit" disabled={save.isPending}>
-        {save.isPending ? 'Đang lưu' : 'Lưu SEO'}
+      <Button type="submit" disabled={save.isPending || uploading}>
+        {uploading ? 'Đang tải ảnh' : save.isPending ? 'Đang lưu' : 'Lưu SEO'}
       </Button>
     </form>
   );

@@ -8,6 +8,7 @@ import type { Certificate } from '@/common/interfaces';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/field';
 import ImageUpload from '@/features/admin/shared/ImageUpload';
+import { useIsUploading } from '@/features/share/media/use-upload-media';
 import { useSaveCertificate } from '@/features/share/certificate/use-certificate-mutations';
 
 const schema = z
@@ -48,6 +49,7 @@ interface CertificateFormProps {
 
 export default function CertificateForm({ item, onDone }: CertificateFormProps) {
   const save = useSaveCertificate(item?.id);
+  const uploading = useIsUploading();
   const {
     control,
     register,
@@ -132,8 +134,14 @@ export default function CertificateForm({ item, onDone }: CertificateFormProps) 
         )}
       />
       <div className="flex gap-3">
-        <Button type="submit" className="flex-1" disabled={save.isPending}>
-          {save.isPending ? 'Đang lưu' : item ? 'Lưu thay đổi' : 'Thêm chứng chỉ'}
+        <Button type="submit" className="flex-1" disabled={save.isPending || uploading}>
+          {uploading
+            ? 'Đang tải ảnh'
+            : save.isPending
+              ? 'Đang lưu'
+              : item
+                ? 'Lưu thay đổi'
+                : 'Thêm chứng chỉ'}
         </Button>
         {item ? (
           <Button type="button" variant="outline" disabled={save.isPending} onClick={onDone}>

@@ -7,6 +7,7 @@ import { projectQueries } from '@/features/share/project/project.queries';
 import { buildMetadata } from '@/features/share/seo/build-metadata';
 import { seoQueries } from '@/features/share/seo/seo.queries';
 import { techStackQueries } from '@/features/share/tech-stack/tech-stack.queries';
+import AboutSection from './components/AboutSection';
 import CertificateSection from './components/CertificateSection';
 import ExperienceSection from './components/ExperienceSection';
 import Hero from './components/Hero';
@@ -37,6 +38,7 @@ export default async function HomePage() {
     <HydrationBoundary state={dehydrate(queryClient)}>
       <Hero />
       <ProjectSection />
+      <AboutSection />
       <ExperienceSection />
       <TechStackSection />
       <CertificateSection />

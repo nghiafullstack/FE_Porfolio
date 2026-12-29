@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Field, Input, Textarea } from '@/components/ui/field';
 import AdminHeading from '@/features/admin/shared/AdminHeading';
 import ImageUpload from '@/features/admin/shared/ImageUpload';
+import { useIsUploading } from '@/features/share/media/use-upload-media';
 import { projectQueries } from '@/features/share/project/project.queries';
 import { useSaveProject } from '@/features/share/project/use-project-mutations';
 import { techStackQueries } from '@/features/share/tech-stack/tech-stack.queries';
@@ -23,6 +24,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
   const router = useRouter();
   const isEdit = Boolean(project);
   const save = useSaveProject(project?.id);
+  const uploading = useIsUploading();
   const { data: projects = [] } = useQuery(projectQueries.admin());
   const { data: techStacks = [] } = useQuery(techStackQueries.all());
 
@@ -267,8 +269,14 @@ export default function ProjectForm({ project }: { project?: Project }) {
       </div>
 
       <div className="sticky bottom-0 mt-10 flex gap-3 border-t bg-background py-4">
-        <Button type="submit" disabled={save.isPending}>
-          {save.isPending ? 'Đang lưu' : isEdit ? 'Lưu thay đổi' : 'Thêm dự án'}
+        <Button type="submit" disabled={save.isPending || uploading}>
+          {uploading
+            ? 'Đang tải ảnh'
+            : save.isPending
+              ? 'Đang lưu'
+              : isEdit
+                ? 'Lưu thay đổi'
+                : 'Thêm dự án'}
         </Button>
         <Button asChild variant="ghost">
           <Link href={PATH.ADMIN_PROJECTS}>Huỷ</Link>
