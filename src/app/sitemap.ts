@@ -12,7 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pages.map((path) => ({ url: `${SITE_URL}${path}` })),
     ...projects.map((project) => ({
       url: `${SITE_URL}${PATH.PROJECTS}/${project.slug}`,
-      lastModified: project.updatedAt ?? project.createdAt ?? undefined,
+      // API trả giờ không kèm múi giờ, sai chuẩn sitemap nên chỉ lấy phần ngày
+      lastModified: (project.updatedAt ?? project.createdAt)?.slice(0, 10),
     })),
   ];
 }
